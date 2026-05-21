@@ -1,0 +1,19 @@
+function sanitizeValue(value) {
+  if (typeof value === "string") return value.trim();
+  if (Array.isArray(value)) return value.map(sanitizeValue);
+  if (value && typeof value === "object") {
+    return Object.entries(value).reduce((safe, [key, nestedValue]) => {
+      if (key.startsWith("$") || key.includes(".")) return safe;
+      safe[key] = sanitizeValue(nestedValue);
+      return safe;
+    }, {});
+  }
+  return value;
+}
+
+export function sanitizeInput(req, _res, next) {
+  req.body = sanitizeValue(req.body);
+  req.query = sanitizeValue(req.query);
+  req.params = sanitizeValue(req.params);
+  next();
+}

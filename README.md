@@ -1,190 +1,60 @@
-# Task Manager REST API Assignment
+Overview
+You are required to design and develop a Team Task Management Web Application.
 
-Scalable REST API with authentication, role-based access control, task CRUD, validation, centralized error handling, OpenAPI documentation, MongoDB schema, and a React UI for testing.
+This assignment evaluates your full-stack development skills including frontend, backend, database design, authentication, and deployment.
 
-## Tech Stack
+The goal is to build a real-world collaborative application where multiple users can manage tasks efficiently.
 
-- Backend: Node.js, Express.js, MongoDB, Mongoose
-- Auth: Password hashing with Node `crypto.scrypt`, custom HMAC-SHA256 JWT implementation
-- Validation: Zod
-- Docs: OpenAPI JSON at `/api-docs.json` and docs page at `/api-docs`
-- Frontend: React.js with Vite
-- Optional deployment helper: Docker Compose for MongoDB
+Problem Statement
+Build a web application where users can create and join projects, assign tasks, and track progress.
 
-## Features
+Each user should have a role (Admin or Member), and tasks should be manageable within teams.
 
-- User registration and login
-- Passwords stored as salted hashes
-- JWT protected APIs
-- Roles: `user` and `admin`
-- Users can manage their own tasks
-- Admin can view all users and all tasks
-- API versioning under `/api/v1`
-- Request validation and input sanitization
-- Centralized JSON error responses
-- Simple React UI with success/error messages
+Think of it as a simplified version of tools like Trello or Asana.
 
-## Project Structure
+Functional Requirements
+1. User Authentication
+• Signup with Name, Email, Password
+• Secure login (JWT or session-based)
 
-```txt
-task-manager-assignment/
-  server/
-    src/
-      config/
-      docs/
-      middleware/
-      modules/
-        admin/
-        auth/
-        tasks/
-        users/
-      utils/
-      app.js
-      server.js
-  client/
-    src/
-      main.jsx
-      styles.css
-  docker-compose.yml
-```
+2. Project Management
+• Create projects (creator becomes Admin)
+• Admin can add/remove members
+• Members can view assigned projects
 
-## Setup
+3. Task Management
+• Create tasks (Title, Description, Due Date, Priority)
+• Assign tasks to users
+• Update status (To Do, In Progress, Done)
 
-Install dependencies from the assignment folder:
+4. Dashboard
+• Total tasks
+• Tasks by status
+• Tasks per user
+• Overdue tasks
 
-```bash
-npm install
-```
+5. Role-Based Access
+Admin:
+• Manage tasks and users
 
-Create backend environment file:
+Member:
+• View and update assigned tasks only
 
-```powershell
-Copy-Item server\.env.example server\.env
-```
+Backend & Database Requirements
+• RESTful APIs
+• Database (SQL or NoSQL)
+• Proper relationships (Users, Projects, Tasks)
+• Validations and error handling
 
-Start MongoDB:
+Deployment (Mandatory)
+Deploy your full-stack application using Railway.
 
-```bash
-docker compose up -d
-```
+• Application must be publicly accessible
+• Backend and frontend must be connected
+• Use environment variables properly
 
-Start backend and frontend together:
-
-```bash
-npm run dev
-```
-
-Open:
-
-- Frontend: http://localhost:5173
-- API health: http://localhost:5001/api/health
-- API docs: http://localhost:5001/api-docs
-- OpenAPI JSON: http://localhost:5001/api-docs.json
-
-## Environment Variables
-
-```env
-PORT=5001
-MONGO_URI=mongodb://127.0.0.1:27017/task_manager_assignment
-JWT_SECRET=replace_this_with_a_long_random_secret
-JWT_EXPIRES_IN=7d
-CLIENT_ORIGIN=http://localhost:5173
-NODE_ENV=development
-```
-
-## Main API Endpoints
-
-### Auth
-
-```txt
-POST /api/v1/auth/register
-POST /api/v1/auth/login
-GET  /api/v1/auth/me
-```
-
-### Tasks
-
-```txt
-GET    /api/v1/tasks
-POST   /api/v1/tasks
-GET    /api/v1/tasks/:id
-PUT    /api/v1/tasks/:id
-DELETE /api/v1/tasks/:id
-```
-
-### Admin
-
-```txt
-GET /api/v1/admin/users
-GET /api/v1/admin/tasks
-```
-
-## Sample Users
-
-Register from the UI or API. For quick testing, choose the role while registering:
-
-```json
-{
-  "name": "Admin User",
-  "email": "admin@example.com",
-  "password": "password123",
-  "role": "admin"
-}
-```
-
-```json
-{
-  "name": "Normal User",
-  "email": "user@example.com",
-  "password": "password123",
-  "role": "user"
-}
-```
-
-## Example Requests
-
-Register:
-
-```bash
-curl -X POST http://localhost:5001/api/v1/auth/register ^
-  -H "Content-Type: application/json" ^
-  -d "{\"name\":\"Admin User\",\"email\":\"admin@example.com\",\"password\":\"password123\",\"role\":\"admin\"}"
-```
-
-Login:
-
-```bash
-curl -X POST http://localhost:5001/api/v1/auth/login ^
-  -H "Content-Type: application/json" ^
-  -d "{\"email\":\"admin@example.com\",\"password\":\"password123\"}"
-```
-
-Create task:
-
-```bash
-curl -X POST http://localhost:5001/api/v1/tasks ^
-  -H "Content-Type: application/json" ^
-  -H "Authorization: Bearer YOUR_TOKEN" ^
-  -d "{\"title\":\"Submit assignment\",\"description\":\"Finish and submit project\",\"priority\":\"high\"}"
-```
-
-## Security Notes
-
-- Passwords are never stored in plain text.
-- JWTs are signed with a server-side secret.
-- Protected routes require `Authorization: Bearer <token>`.
-- Admin APIs are guarded by role middleware.
-- Input is sanitized to reduce NoSQL operator injection risk.
-- Zod validates request bodies and route params.
-- Central error handling avoids leaking implementation details in production.
-
-For this assignment UI, JWT is stored in `localStorage` for quick testing. In production, a stronger approach is HttpOnly, Secure, SameSite cookies with CSRF protection.
-
-## Submission Checklist
-
-- Register and login work
-- User can create, read, update, and delete own tasks
-- Admin can access `/api/v1/admin/users` and `/api/v1/admin/tasks`
-- Non-admin receives `403` on admin routes
-- Swagger/OpenAPI docs are available
-- README includes setup, endpoints, and security explanation
+Submission Requirements
+• Live application URL
+• GitHub repository
+• README with setup and deployment steps
+• 2–5 minute demo video explaining your project

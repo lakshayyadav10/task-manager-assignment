@@ -3,14 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Scalable REST API with JWT authentication, role-based access, task CRUD, Swagger-style OpenAPI docs, and React testing UI.",
-  "scripts": {
-    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
-    "dev:server": "npm run dev --prefix server",
-    "dev:client": "npm run dev --prefix client",
-    "start": "npm run start --prefix server",
-    "build": "npm run build --prefix client",
-    "check": "npm run check --prefix server && npm run build --prefix client"
-  },
+ "scripts": {
+  "dev": "nodemon src/server.js"
+},
   "devDependencies": {
     "concurrently": "^9.1.2"
   }

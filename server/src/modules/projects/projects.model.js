@@ -24,6 +24,3 @@ const projectSchema = new mongoose.Schema(
 );
 
 export const ProjectModel = mongoose.model('Project', projectSchema);
-```
-
----

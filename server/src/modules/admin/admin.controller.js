@@ -1,5 +1,5 @@
 import { User } from "../users/user.model.js";
-import { Task } from "../tasks/task.model.js";
+import { Task } from "../tasks/tasks.model.js";
 import { asyncHandler } from "../../utils/asyncHandler.js";
 
 export const listUsers = asyncHandler(async (_req, res) => {
